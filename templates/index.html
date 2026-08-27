@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+</head>
+<body>
+
+    <h1>🎯 Number Guessing Game</h1>
+
+<p>{{ message }}</p>
+
+    <form method="POST">
+        <input type="number" name="guess" min="1" max="100" required>
+        <button type="submit">Guess</button>
+    </form>
+
+    <p>Attempts: {{ attempts }}</p>
+
+    <form method="POST">
+        <button type="submit" name="reset">New Game</button>
+    </form>
+    
+{% if request.method == "POST" and "reset" not in request.form %}
+    <p><strong>AI's number was: {{ number }}</strong></p>
+{% endif %}
+
+
+
+</body>
+</html>
