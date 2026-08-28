@@ -1,63 +1,247 @@
-body {
+* {
+    box-sizing: border-box;
     margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
     font-family: Arial, sans-serif;
-    background: #f1f3f8;
+
+    background: linear-gradient(
+        135deg,
+        #e8f0ff,
+        #f3e8ff
+    );
 
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    min-height: 100vh;
+    padding: 30px 15px;
 }
 
-.game {
+.game-card {
+    width: 100%;
+    max-width: 900px;
+
     background: white;
-    width: 400px;
-    padding: 40px;
-    border-radius: 20px;
+
+    border-radius: 22px;
+
+    padding: 45px 50px;
+
     text-align: center;
 
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.15);
 }
 
-h1 {
+.target {
+    font-size: 55px;
     margin-bottom: 10px;
 }
 
-p {
-    color: #666;
+h1 {
+    font-size: 48px;
+    color: #4f46e5;
+    margin-bottom: 25px;
 }
 
-input {
-    width: 80%;
-    padding: 14px;
-    margin: 20px 0;
+.line {
+    width: 100%;
+    height: 2px;
+    background: #eeeeee;
+    margin-bottom: 35px;
+}
 
-    border: 1px solid #ccc;
+.message {
+    font-size: 23px;
+    color: #dc2626;
+
+    background: #fff5f5;
+
+    border: 1px solid #fecaca;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    margin-bottom: 30px;
+}
+
+.guess-area {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+input[type="number"] {
+    flex: 1;
+
+    padding: 17px;
+
+    font-size: 20px;
+
+    border: 2px solid #dddddd;
+
     border-radius: 10px;
 
-    font-size: 16px;
+    outline: none;
+}
+
+input[type="number"]:focus {
+    border-color: #6366f1;
 }
 
 button {
-    width: 90%;
-    padding: 13px;
-
     border: none;
+
     border-radius: 10px;
 
-    background: #333;
+    background: linear-gradient(
+        135deg,
+        #6d28d9,
+        #4f46e5
+    );
+
     color: white;
 
-    font-size: 16px;
+    font-size: 20px;
+
+    font-weight: bold;
+
+    padding: 17px 35px;
+
     cursor: pointer;
 }
 
 button:hover {
-    background: #555;
+    opacity: 0.9;
 }
 
-.reset {
-    margin-top: 15px;
-    background: #777;
+.attempts {
+    margin-top: 30px;
+
+    padding: 22px;
+
+    background: #f5f3ff;
+
+    border: 1px solid #ddd6fe;
+
+    border-radius: 12px;
+
+    font-size: 23px;
+}
+
+.attempts strong {
+    color: #5b21b6;
+    font-size: 28px;
+}
+
+.new-game {
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 18px;
+
+    font-size: 21px;
+}
+
+.ai-number {
+    margin-top: 30px;
+
+    padding: 22px;
+
+    background: #effbea;
+
+    border: 1px solid #b7e4b0;
+
+    border-radius: 12px;
+
+    font-size: 23px;
+
+    color: #166534;
+}
+
+.ai-number strong {
+    font-size: 28px;
+}
+
+.footer {
+    margin-top: 25px;
+
+    font-size: 18px;
+
+    color: #555555;
+
+    text-align: center;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+   ========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .game-card {
+        padding: 30px 20px;
+
+        border-radius: 18px;
+    }
+
+    .target {
+        font-size: 45px;
+    }
+
+    h1 {
+        font-size: 31px;
+        margin-bottom: 20px;
+    }
+
+    .message {
+        font-size: 18px;
+        padding: 16px;
+    }
+
+    .guess-area {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    input[type="number"] {
+        width: 100%;
+        font-size: 18px;
+    }
+
+    button {
+        width: 100%;
+        font-size: 18px;
+        padding: 15px;
+    }
+
+    .attempts {
+        font-size: 19px;
+        padding: 18px;
+    }
+
+    .ai-number {
+        font-size: 19px;
+        padding: 18px;
+    }
+
+    .ai-number strong {
+        font-size: 24px;
+    }
+
+    .footer {
+        font-size: 15px;
+    }
 }

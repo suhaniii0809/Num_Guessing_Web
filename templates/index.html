@@ -2,29 +2,86 @@
 <html>
 <head>
     <title>Number Guessing Game</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-    <h1>🎯 Number Guessing Game</h1>
+    <div class="game-card">
 
-<p>{{ message }}</p>
+        <div class="target">🎯</div>
 
-    <form method="POST">
-        <input type="number" name="guess" min="1" max="100" required>
-        <button type="submit">Guess</button>
-    </form>
+        <h1>Number Guessing Game</h1>
 
-    <p>Attempts: {{ attempts }}</p>
+        <div class="line"></div>
 
-    <form method="POST">
-        <button type="submit" name="reset">New Game</button>
-    </form>
-    
-{% if request.method == "POST" and "reset" not in request.form %}
-    <p><strong>AI's number was: {{ number }}</strong></p>
-{% endif %}
+        <div class="message">
+            {{ message }}
+        </div>
+
+        <form method="POST" id="guessForm">
+
+            <div class="guess-area">
+
+                <input
+                    type="number"
+                    name="guess"
+                    min="1"
+                    max="100"
+                    placeholder="Enter your guess (1-100)"
+                    required
+                    id="guessInput"
+                >
+
+                <button type="submit">Guess</button>
+
+            </div>
+
+        </form>
+
+        <div class="attempts">
+            🎯 &nbsp; Attempts: <strong>{{ attempts }}</strong>
+        </div>
+
+        <form method="POST">
+            <button type="submit" name="reset" class="new-game">
+                🔄 &nbsp; New Game
+            </button>
+        </form>
+
+        {% if show_number %}
+        <div class="ai-number" id="aiNumber">
+            🤖 &nbsp; AI's number was:
+            <strong>{{ number }}</strong>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="footer">
+        Made with ❤️ | Enjoy the game!
+    </div>
 
 
+    <script>
+        const input = document.getElementById("guessInput");
+        const aiNumber = document.getElementById("aiNumber");
+
+        if (input && aiNumber) {
+
+            input.addEventListener("focus", function () {
+                aiNumber.style.display = "none";
+            });
+
+            input.addEventListener("input", function () {
+                aiNumber.style.display = "none";
+            });
+
+        }
+    </script>
 
 </body>
 </html>

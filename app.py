@@ -6,10 +6,12 @@ app = Flask(__name__)
 number = random.randint(1, 100)
 attempts = 0
 message = "Guess a number between 1 and 100!"
+show_number = False
+
 
 @app.route("/", methods=["GET", "POST"])
 def game():
-    global number, attempts, message
+    global number, attempts, message, show_number
 
     if request.method == "POST":
 
@@ -17,6 +19,7 @@ def game():
             number = random.randint(1, 100)
             attempts = 0
             message = "New game started! Guess a number."
+            show_number = False
 
         else:
             guess = int(request.form["guess"])
@@ -29,13 +32,17 @@ def game():
                 message = "📈 Too High! Try again."
 
             else:
-                 message = f"🎉 Correct! You won! The number was {number}."
+                message = f"🎉 Correct! You won! The number was {number}."
+
+            # AI number will be visible after every guess
+            show_number = True
 
     return render_template(
         "index.html",
         message=message,
         attempts=attempts,
-        number=number
+        number=number,
+        show_number=show_number
     )
 
 
